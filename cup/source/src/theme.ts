@@ -20,4 +20,3 @@ export function applyTheme(theme: Theme): void {
     // The preference remains active for this visit.
   }
 }
-

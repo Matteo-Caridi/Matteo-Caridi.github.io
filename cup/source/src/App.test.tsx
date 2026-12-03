@@ -58,4 +58,3 @@ describe('booking demo', () => {
     expect(availability('unknown', today)).toEqual([])
   })
 })
-

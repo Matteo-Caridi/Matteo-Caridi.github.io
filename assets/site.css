@@ -177,3 +177,4 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   a { transition: color 120ms ease, text-decoration-thickness 120ms ease; }
 }
 .prose .shot.narrow { max-width: 40rem; }
+.prose h2:not(:first-child) { margin-top: 3rem; }
