@@ -1,0 +1,40 @@
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.demo {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  max-width: 40rem;
+}
+
+.demo-grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--step--1); }
+.demo-grid th { font-weight: 600; text-align: left; padding: 0.4rem; color: var(--muted); }
+.demo-grid thead th:first-child, .demo-grid tbody th { width: 5.5rem; }
+.demo-grid tbody th { color: var(--ink); }
+.demo-grid td { height: 3.25rem; padding: 0.25rem; border: 1px solid var(--line); }
+.demo-grid td.is-target { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+.demo-shift {
+  width: 100%; min-height: 2.75rem;
+  border: 1px solid var(--accent); border-left-width: 4px; border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--ink); font: inherit; font-weight: 600; font-variant-numeric: tabular-nums;
+  cursor: grab; touch-action: none;
+}
+.demo-shift.is-dragging { cursor: grabbing; position: relative; z-index: 2; box-shadow: var(--shadow); }
+
+.demo-status { margin-top: 0.75rem; min-height: 1.5em; font-size: var(--step--1); color: var(--muted); }
+
+kbd {
+  font: inherit; font-size: 0.85em; padding: 0 0.35em;
+  border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-shift:not(.is-dragging) { transition: transform 160ms ease; }
+}

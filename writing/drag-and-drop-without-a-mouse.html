@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag and drop without a mouse · Matteo Caridi</title>
+<meta name="description" content="How I made moving shifts in a weekly planner work with the keyboard and a screen reader, not just with a mouse.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/demo-grid.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../">Matteo Caridi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#writing">Writing</a>
+      <a href="../#about">About</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back" href="../#writing">All writing</a>
+    <h1>Drag and drop without a mouse</h1>
+    <p class="lede">Dragging is the obvious way to move a shift in a weekly planner. It's also the one thing a keyboard or a screen reader can't do. Notes from building Turni.</p>
+    <dl class="meta">
+      <div><dt>Published</dt><dd>December 2026</dd></div>
+      <div><dt>Project</dt><dd><a href="../work/turni.html">Turni</a></dd></div>
+      <div><dt>Reading time</dt><dd>5 minutes</dd></div>
+    </dl>
+  </div>
+
+  <div class="prose wrap">
+    <h2>Try it first</h2>
+    <p>Below is a small version of the planner. Drag the shift with the mouse or a finger. Or press Tab until the shift is selected, then hold <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) and use the arrow keys: left and right change the day, up and down change the person.</p>
+
+    <div class="demo" data-demo-grid>
+      <table class="demo-grid">
+        <caption class="visually-hidden">Three people, five days. One shift to move.</caption>
+        <thead>
+          <tr><th scope="col">Person</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Giulia</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Marco</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Sara</th><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="demo-status" role="status" aria-live="polite"></p>
+      <noscript><p>This demo needs JavaScript. The rest of the article doesn't.</p></noscript>
+    </div>
+
+    <h2>The problem</h2>
+    <p>Drag and drop libraries usually offer a keyboard mode: press Space to pick an item up, arrows to move it, Space again to drop it. It works, but it's a mode, and modes are easy to get lost in. You have to know it exists, remember you're in it, and remember how to get out.</p>
+    <p>A week of shifts is already a grid. People are rows, days are columns. The arrow keys map onto it without any explanation, so I skipped the pick-up step: with the shift focused, <kbd>Alt</kbd> + arrow moves it one cell. Plain arrows stay free for the browser, and Alt + arrow isn't taken by anything inside a page.</p>
+
+    <h2>Four details that make it work</h2>
+
+    <h3>1. Focus follows the shift</h3>
+    <p>After a move, React renders the shift in a different cell, which means a different element. Focus would be lost and land on the body. So after every move the planner looks the shift up by id and focuses it again. You can press Alt + right four times in a row and the shift walks across the week.</p>
+
+    <h3>2. Every move is announced</h3>
+    <p>A sighted user sees the shift jump. A screen reader user hears nothing unless you say something. A polite live region reads out where the shift ended up, in Italian in the app: "Turno spostato: Giulia, martedì 8 dicembre, 07:00–15:00". The same sentence works for a drag, so both paths share one announcement.</p>
+
+    <h3>3. The name starts with what you see</h3>
+    <p>Each shift is a button. Its visible text is the time, "07:00–15:00", and its accessible name adds the person, the day and any problems. My first version put the person first. Lighthouse flagged it: people who use voice control say what they see, "click 07:00", and the name has to begin with that text to match. One line changed.</p>
+
+    <h3>4. Pointer and keyboard don't fight</h3>
+    <p>The shift is a button, so a click opens it for editing. Dragging only starts after the pointer moves a few pixels; below that it's a click. The keyboard sensor of the drag library is off, because the arrow keys already belong to my own handler.</p>
+
+    <h2>What it costs</h2>
+    <p>About forty lines: a key handler that maps arrows to a row and column offset, a call that focuses the moved shift, and a live region. No new dependency. The rules that decide whether a move creates a problem (overlap, short rest, day off) don't know or care how the shift was moved, because they are plain functions that run on the data.</p>
+    <p>The full planner is at <a href="https://matteo-caridi.github.io/turni/">matteo-caridi.github.io/turni</a>, and the code is on <a href="https://github.com/Matteo-Caridi/turni">GitHub</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a href="mailto:caridimatteo0@gmail.com">caridimatteo0@gmail.com</a></p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/matteo-caridi">LinkedIn</a>
+      <a href="https://github.com/Matteo-Caridi">GitHub</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/demo-grid.js" defer></script>
+</body>
+</html>

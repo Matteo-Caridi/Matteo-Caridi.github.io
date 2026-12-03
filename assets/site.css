@@ -178,3 +178,4 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 }
 .prose .shot.narrow { max-width: 40rem; }
 .prose h2:not(:first-child) { margin-top: 3rem; }
+.project:has(> div:only-child) { grid-template-columns: minmax(0, 1fr); }
