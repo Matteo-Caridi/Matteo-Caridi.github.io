@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An accessible specialist appointment booking demo built with React and TypeScript.">
+  <title>CUP · Matteo Caridi</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../">Matteo Caridi</a>
+      <nav class="site-nav" aria-label="Main"><a href="../#work">Work</a><a href="../#about">About</a><a href="../assets/CV_Matteo_Caridi.pdf">CV</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="case-head wrap">
+      <a class="back" href="../#work">All work</a>
+      <h1>CUP</h1>
+      <p class="lede">An Italian-language prototype for booking a specialist visit. I focused on comparing appointments and making it easy to check and change a choice before confirming.</p>
+      <dl class="meta">
+        <div><dt>What</dt><dd>Personal project, design and code</dd></div>
+        <div><dt>Built with</dt><dd>React, TypeScript, Vite, Vitest</dd></div>
+        <div><dt>Data</dt><dd>Fictional clinics and availability</dd></div>
+        <div><dt>Links</dt><dd><a href="../cup/">Live demo</a> · <a href="https://github.com/Matteo-Caridi/Matteo-Caridi.github.io/tree/main/cup/source">Source code</a></dd></div>
+      </dl>
+    </div>
+    <div class="wrap">
+      <figure class="shot">
+        <img src="../assets/img/cup-light.png" width="1440" height="900" alt="The first step shows a service selector, next action and demo information.">
+        <figcaption>The first step asks for the service and explains what the demo does.</figcaption>
+      </figure>
+    </div>
+    <div class="prose wrap">
+      <h2>Comparing appointments</h2>
+      <p>Available appointments are listed by date. Separating the time from the clinic name makes the options easier to scan on a phone. Returning to the previous step preserves the selection while the service stays the same.</p>
+      <h2>Keyboard and theme choices</h2>
+      <p>I used native controls and moved focus to the heading on each step. The theme can follow the system or be chosen explicitly. The browser stores only that preference.</p>
+      <h2>Verification</h2>
+      <p>Automated tests cover the booking flow, date generation and saved theme. I also ran the full demo in Chrome with keyboard navigation and axe at mobile and desktop widths in both themes.</p>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><a href="../#work">All projects</a></div></footer>
+</body>
+</html>
+
