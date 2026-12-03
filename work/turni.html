@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turni · Matteo Caridi</title>
+<meta name="description" content="Turni, a weekly shift planner for a small café built with React and TypeScript.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../">Matteo Caridi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back" href="../#work">All work</a>
+    <h1>Turni</h1>
+    <p class="lede">A weekly shift planner for a small café. The manager builds next week's rota and, before pinning it on the wall, sees what breaks the rules: overlaps, short rests, days off, hours over the contract.</p>
+    <dl class="meta">
+      <div><dt>What</dt><dd>Personal project, design and code</dd></div>
+      <div><dt>Built with</dt><dd>React 19, TypeScript, dnd-kit, Vitest</dd></div>
+      <div><dt>Data</dt><dd>A made-up café in Turin, seven people</dd></div>
+      <div><dt>Links</dt><dd><a href="https://matteo-caridi.github.io/turni/">Live app</a> · <a href="https://github.com/Matteo-Caridi/turni">Code</a></dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <figure class="shot">
+      <picture>
+        <source srcset="../assets/img/turni-week-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/img/turni-week.webp" width="1600" height="1000" alt="Turni week view: a summary of hours and cost, a list of problems to check, and a grid of shifts with one row per person.">
+      </picture>
+      <figcaption>Problems sit above the grid, in plain sentences, and each one jumps to the shift it's about.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose wrap">
+    <h2>Why I built it</h2>
+    <p>My other projects are Angular; most job ads I read ask for React. I wanted something with real interaction (dragging, keyboard, dialogs, undo) and real rules behind it, not a to-do list.</p>
+
+    <h2 style="margin-top:3rem">Decisions</h2>
+
+    <h3>Rules as plain functions</h3>
+    <p>The checks live in <code>src/domain</code> with no React in them. <code>findConflicts(schedule, week)</code> returns every problem in a week; another function turns each one into a sentence. That's where most of the tests are, including the awkward cases: shifts past midnight, Sunday night against the next Monday, exactly eleven hours of rest.</p>
+
+    <h3>Rest measured the way the law does</h3>
+    <p>Italian law asks for at least 11 hours between two shifts (D.Lgs. 66/2003). The classic mistake in a café is closing at 21:00 and opening at 7:00; Turni flags it with the actual rest, "10 h", not just a red border.</p>
+
+    <h3>Overtime belongs to the week</h3>
+    <p>My first version marked every shift of a person over contract as a problem, and half the grid turned red. Overtime isn't a shift's fault, so now it shows in the hours column and in the list, and only shift-level problems mark a shift.</p>
+
+    <h3>Drag, or use the keyboard</h3>
+    <p>Shifts can be dragged with the mouse or a finger. With the keyboard, select a shift and press Alt plus the arrows: left and right change the day, up and down change the person. Every move is announced to screen readers, and focus stays on the shift.</p>
+    <figure class="shot">
+      <img src="../assets/img/turni-dialog.webp" width="1600" height="1000" loading="lazy" alt="Edit shift dialog with person, day, start and end, the duration, and buttons to delete, cancel or save.">
+      <figcaption>Native dialog: the duration updates as you type and says when a shift ends the next day.</figcaption>
+    </figure>
+
+    <h3>One reducer, undo for free</h3>
+    <p>All changes go through one reducer. Undo after a delete dispatches the removed shift back; undo after copying last week restores the previous state. No undo stack to maintain.</p>
+
+    <h3>Checked, not assumed</h3>
+    <ul>
+      <li>A real <code>&lt;table&gt;</code> with row and column headers, so a screen reader knows whose shift and which day</li>
+      <li>Unit tests on the rules and the reducer, component tests on keyboard moves and the dialog</li>
+      <li>Lint, tests and build run in GitHub Actions before every deploy</li>
+      <li>CSV export that opens in Excel in Italian, and a print layout</li>
+    </ul>
+  </div>
+
+  <div class="next wrap">
+    <p>Next project</p>
+    <a href="bottega.html">Bottega</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a href="mailto:caridimatteo0@gmail.com">caridimatteo0@gmail.com</a></p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/matteo-caridi">LinkedIn</a>
+      <a href="https://github.com/Matteo-Caridi">GitHub</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
