@@ -358,7 +358,6 @@ footer {
   }
   #root:has(.page--availability) footer {
     flex-shrink: 0;
-    padding-block: 0.45rem;
   }
   .page--availability {
     display: grid;
