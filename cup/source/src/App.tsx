@@ -149,7 +149,7 @@ export default function App() {
           <ol className="steps">
             {steps.map((label, index) => (
               <li key={label} aria-current={index === step ? 'step' : undefined} data-done={index < step}>
-                <span className="step-number">{index + 1}</span> {label}
+                <span className="step-number">{index + 1}</span> <span className="step-label">{label}</span>
               </li>
             ))}
           </ol>
@@ -268,24 +268,24 @@ export default function App() {
                   </label>
                 </div>
                 <p className="summary" role="status">
-                  {visible.length} appuntamenti, {inTime.length} entro i tempi della priorità {priority} (
-                  {priorityInfo.hint.toLowerCase()}).
+                  {visible.length} appuntamenti · {inTime.length} nei tempi della priorità {priority} (
+                  {priorityInfo.hint.toLowerCase()})
                 </p>
                 {inTime.length === 0 && (
                   <div className="notice">
-                    <strong>Nessun appuntamento {priorityInfo.hint.toLowerCase()} con questi filtri.</strong>
+                    <strong>Nessun appuntamento {priorityInfo.hint.toLowerCase()} con questi filtri.</strong>{' '}
                     {firstInTime && maxKm !== 0 ? (
-                      <p>
-                        Il primo nei tempi è a {firstInTime.town}, {firstInTime.distanceKm} km.{' '}
+                      <span>
+                        Il primo è a {firstInTime.town}, {firstInTime.distanceKm} km.{' '}
                         <button type="button" className="link" onClick={() => setMaxKm(0)}>
                           Mostra tutte le distanze
                         </button>
-                      </p>
+                      </span>
                     ) : (
-                      <p>
-                        Se nessuna struttura rispetta i tempi, l’azienda sanitaria deve garantire la
-                        prestazione nei tempi della ricetta. Chiedi al CUP il percorso di tutela.
-                      </p>
+                      <span>
+                        L’azienda sanitaria deve comunque garantirti la visita nei tempi: chiedi al CUP il
+                        percorso di tutela.
+                      </span>
                     )}
                   </div>
                 )}
@@ -355,8 +355,8 @@ export default function App() {
                     {priorityInfo.hint.toLowerCase()}).
                   </p>
                 )}
-                <div className="prepare">
-                  <h3>Prima della visita</h3>
+                <details className="prepare">
+                  <summary>Prima della visita: cosa portare e come prepararsi</summary>
                   <ul>
                     <li>{service?.preparation}</li>
                     <li>Porta la ricetta, la tessera sanitaria e un documento d’identità.</li>
@@ -364,7 +364,7 @@ export default function App() {
                       Se non puoi venire, disdici almeno 48 ore prima: il posto passa a un’altra persona.
                     </li>
                   </ul>
-                </div>
+                </details>
                 <div className="actions">
                   {step === 2 ? (
                     <>
@@ -379,12 +379,12 @@ export default function App() {
                     <>
                       <button
                         type="button"
-                        className="secondary"
+                        className="secondary small"
                         onClick={() => service && downloadCalendar(selected, service.name)}
                       >
                         Aggiungi al calendario
                       </button>
-                      <button type="button" className="secondary" onClick={() => window.print()}>
+                      <button type="button" className="secondary small" onClick={() => window.print()}>
                         Stampa promemoria
                       </button>
                       <button
