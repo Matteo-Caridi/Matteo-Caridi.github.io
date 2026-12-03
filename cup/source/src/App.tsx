@@ -10,6 +10,7 @@ import {
   withinPriority,
 } from './appointments'
 import type { Appointment, PriorityId } from './appointments'
+import { CalendarIcon, MoonIcon, SunIcon } from './icons'
 import { applyTheme, readTheme } from './theme'
 
 const steps = ['Prestazione', 'Disponibilità', 'Riepilogo'] as const
@@ -126,8 +127,11 @@ export default function App() {
       <header className="top">
         <div className="wrap header-inner">
           <p className="brand">
-            <span aria-hidden="true">+</span> CUP<span className="brand-divider"> / </span>
-            <span className="brand-label">Prenotazioni</span>
+            <span className="brand-mark">
+              <CalendarIcon />
+            </span>
+            CUP<span className="brand-divider"> · </span>
+            <span className="brand-label">Prenotazione visite</span>
           </p>
           <button
             type="button"
@@ -136,7 +140,7 @@ export default function App() {
             title={dark ? 'Passa al tema chiaro' : 'Passa al tema scuro'}
             onClick={() => setTheme(dark ? 'light' : 'dark')}
           >
-            <span aria-hidden="true">{dark ? '☾' : '☀︎'}</span>
+            {dark ? <SunIcon /> : <MoonIcon />}
           </button>
         </div>
       </header>

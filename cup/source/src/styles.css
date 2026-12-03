@@ -66,14 +66,14 @@ body {
   font-weight: 750;
   margin: 0;
 }
-.brand > span:first-child {
+.brand-mark {
+  display: grid;
+  place-items: center;
   color: #123b36;
   background: #a7e7cf;
   border-radius: 0.5rem;
   width: 1.8rem;
   height: 1.8rem;
-  text-align: center;
-  font-size: 1.25rem;
 }
 .brand-divider {
   color: #a7e7cf;
@@ -308,7 +308,6 @@ footer {
   background: transparent;
   color: #fff;
   border-radius: 50%;
-  font-size: 1.55rem;
   line-height: 1;
 }
 .theme:focus-visible {
