@@ -656,3 +656,60 @@ button.small {
     margin: 0.25rem 0;
   }
 }
+
+/* Short screens (laptops, phones in browsers with toolbars): tighten everything so no step needs scrolling. */
+@media (max-height: 760px) and (min-height: 420px) {
+  .page {
+    padding-block: 0.6rem;
+  }
+  .steps {
+    margin-bottom: 0.5rem;
+    padding-block: 0.4rem;
+  }
+  .card {
+    padding: 0.9rem 1.1rem;
+  }
+  h1 {
+    margin-bottom: 0.3rem;
+  }
+  .intro {
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
+  }
+  label,
+  legend {
+    margin-bottom: 0.3rem;
+  }
+  .priority,
+  .filters {
+    margin-top: 0.6rem;
+  }
+  .field-hint {
+    margin-bottom: 0.4rem;
+  }
+  .choice {
+    padding: 0.4rem 0.6rem;
+  }
+  .actions {
+    margin-top: 0.75rem;
+  }
+  .details div {
+    padding-block: 0.35rem;
+  }
+  .prepare {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-height: 640px) and (min-height: 420px) {
+  .intro,
+  .field-hint {
+    display: none;
+  }
+}
+
+@media (max-height: 680px) {
+  .availability:has(.notice) .summary {
+    display: none;
+  }
+}
