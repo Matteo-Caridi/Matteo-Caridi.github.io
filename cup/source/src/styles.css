@@ -713,3 +713,8 @@ button.small {
     display: none;
   }
 }
+
+/* The heading receives focus at each step so screen readers start there; it is not an interactive control. */
+h1:focus {
+  outline: none;
+}
