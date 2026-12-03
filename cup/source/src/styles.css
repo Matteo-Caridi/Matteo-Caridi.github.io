@@ -295,17 +295,19 @@ footer {
 }
 
 .theme {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  font-size: 0.875rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #a7e7cf;
+  background: transparent;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 1.55rem;
+  line-height: 1;
 }
-.theme select {
-  width: auto;
-  min-height: 2.75rem;
-}
-.theme :focus-visible {
+.theme:focus-visible {
   outline-color: #ffd285;
 }
 .step-caption {
@@ -346,6 +348,79 @@ footer {
   }
   .actions button {
     flex: 1 1 auto;
+  }
+}
+
+@media (min-height: 420px) {
+  #root:has(.page--availability) {
+    height: 100dvh;
+    min-height: 0;
+  }
+  #root:has(.page--availability) footer {
+    display: none;
+  }
+  .page--availability {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+    padding-block: clamp(0.65rem, 3dvh, 1.75rem);
+  }
+  .page--availability .steps {
+    margin-bottom: 0.75rem;
+  }
+  .page--availability .layout {
+    align-items: stretch;
+    min-height: 0;
+  }
+  .page--availability .note {
+    align-self: start;
+  }
+  .page--availability .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: clamp(0.75rem, 2.5dvh, 1.5rem);
+  }
+  .page--availability .intro {
+    margin-bottom: 0.65rem;
+  }
+  .availability {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .availability fieldset {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .availability-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 0.2rem 0.4rem 0.2rem;
+  }
+  .availability .actions {
+    margin-top: 0.65rem;
+  }
+}
+
+@media (max-width: 42rem) and (min-height: 420px) {
+  .page--availability .note {
+    display: none;
+  }
+}
+
+@media (max-height: 600px) and (min-height: 420px) {
+  .page--availability .step-caption,
+  .page--availability .intro {
+    display: none;
+  }
+  .page--availability h1 {
+    font-size: clamp(1.35rem, 4vw, 2rem);
   }
 }
 

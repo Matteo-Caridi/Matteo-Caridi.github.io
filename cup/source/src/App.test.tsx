@@ -15,13 +15,12 @@ describe('booking demo', () => {
   it('applies and remembers the chosen theme across visits', async () => {
     const user = userEvent.setup()
     const { unmount } = render(<App />)
-    await user.selectOptions(screen.getByLabelText('Tema'), 'dark')
+    await user.click(screen.getByRole('button', { name: 'Passa al tema scuro' }))
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     unmount()
 
     render(<App />)
-    expect(screen.getByLabelText('Tema')).toHaveValue('dark')
-    await user.selectOptions(screen.getByLabelText('Tema'), 'light')
+    await user.click(screen.getByRole('button', { name: 'Passa al tema chiaro' }))
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
   })
 

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { availability, formatDate, services } from './appointments'
 import type { Appointment } from './appointments'
 import { applyTheme, readTheme } from './theme'
-import type { Theme } from './theme'
 
 const steps = ['Prestazione', 'Disponibilità', 'Riepilogo'] as const
 const titles = [
@@ -41,6 +40,10 @@ function Details({ appointment }: { appointment: Appointment }) {
 
 export default function App() {
   const [theme, setTheme] = useState(readTheme)
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
+  )
+  const dark = theme === 'dark' || (theme === 'system' && systemDark)
   const [step, setStep] = useState(0)
   const [serviceId, setServiceId] = useState('')
   const [appointments, setAppointments] = useState<Appointment[]>([])
@@ -52,6 +55,14 @@ export default function App() {
   const selected = appointments.find((item) => item.id === selectedId)
 
   useEffect(() => applyTheme(theme), [theme])
+
+  useEffect(() => {
+    const preference = window.matchMedia?.('(prefers-color-scheme: dark)')
+    const update = () => setSystemDark(preference?.matches ?? false)
+    preference?.addEventListener('change', update)
+    update()
+    return () => preference?.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     if (previousStep.current !== step) heading.current?.focus()
@@ -74,17 +85,22 @@ export default function App() {
             <span aria-hidden="true">+</span> CUP<span className="brand-divider"> / </span>
             <span className="brand-label">Prenotazioni</span>
           </p>
-          <label className="theme">
-            <span>Tema</span>
-            <select value={theme} onChange={(event) => setTheme(event.target.value as Theme)}>
-              <option value="system">Sistema</option>
-              <option value="light">Chiaro</option>
-              <option value="dark">Scuro</option>
-            </select>
-          </label>
+          <button
+            type="button"
+            className="theme"
+            aria-label={dark ? 'Passa al tema chiaro' : 'Passa al tema scuro'}
+            title={dark ? 'Passa al tema chiaro' : 'Passa al tema scuro'}
+            onClick={() => setTheme(dark ? 'light' : 'dark')}
+          >
+            <span aria-hidden="true">{dark ? '☾' : '☀︎'}</span>
+          </button>
         </div>
       </header>
-      <main className="wrap page" id="contenuto" tabIndex={-1}>
+      <main
+        className={step === 1 ? 'wrap page page--availability' : 'wrap page'}
+        id="contenuto"
+        tabIndex={-1}
+      >
         <nav aria-label="Passaggi della prenotazione">
           <ol className="steps">
             {steps.map((label, index) => (
@@ -154,6 +170,7 @@ export default function App() {
             )}
             {step === 1 && (
               <form
+                className="availability"
                 onSubmit={(event) => {
                   event.preventDefault()
                   if (!selected) {
@@ -165,31 +182,33 @@ export default function App() {
               >
                 <fieldset aria-describedby={error ? 'errore-appuntamento' : undefined}>
                   <legend>{service?.name}</legend>
-                  {appointments.map((item) => (
-                    <label className="slot" key={item.id}>
-                      <input
-                        type="radio"
-                        name="appuntamento"
-                        value={item.id}
-                        checked={selectedId === item.id}
-                        onChange={() => {
-                          setSelectedId(item.id)
-                          setError('')
-                        }}
-                      />
-                      <span className="slot-info">
-                        <strong>
-                          <time dateTime={item.date}>{formatDate(item.date)}</time>
-                        </strong>
-                        <small>
-                          {item.center} · {item.town}
-                        </small>
-                      </span>
-                      <time className="slot-time" dateTime={item.time}>
-                        {item.time}
-                      </time>
-                    </label>
-                  ))}
+                  <div className="availability-list">
+                    {appointments.map((item) => (
+                      <label className="slot" key={item.id}>
+                        <input
+                          type="radio"
+                          name="appuntamento"
+                          value={item.id}
+                          checked={selectedId === item.id}
+                          onChange={() => {
+                            setSelectedId(item.id)
+                            setError('')
+                          }}
+                        />
+                        <span className="slot-info">
+                          <strong>
+                            <time dateTime={item.date}>{formatDate(item.date)}</time>
+                          </strong>
+                          <small>
+                            {item.center} · {item.town}
+                          </small>
+                        </span>
+                        <time className="slot-time" dateTime={item.time}>
+                          {item.time}
+                        </time>
+                      </label>
+                    ))}
+                  </div>
                 </fieldset>
                 {error && (
                   <p className="error" id="errore-appuntamento" role="alert">
