@@ -17,6 +17,10 @@
   --control: light-dark(#67817a, #8caea2);
   --focus: light-dark(#835100, #ffd285);
   --error: light-dark(#a32327, #ffb6b5);
+  --ok-soft: light-dark(#dcf3e6, #1f3f31);
+  --ok-ink: light-dark(#0d5a38, #a9ecc6);
+  --warning-soft: light-dark(#fdf0d5, #3d3216);
+  --warning-ink: light-dark(#6e4600, #ffd98a);
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -358,56 +362,16 @@ footer {
   .steps {
     margin-bottom: 0.75rem;
   }
-  #root:has(.page--availability) {
-    height: 100dvh;
-    min-height: 0;
-  }
-  #root:has(.page--availability) footer {
-    flex-shrink: 0;
-  }
-  .page--availability {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    min-height: 0;
-  }
-  .page--availability .layout {
-    align-items: stretch;
-    min-height: 0;
-  }
-  .page--availability .note {
-    align-self: start;
-  }
-  .page--availability .card {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    padding: clamp(0.75rem, 2.5dvh, 1.5rem);
-  }
-  .page--availability .intro {
-    margin-bottom: 0.65rem;
-  }
-  .availability {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-  }
-  .availability fieldset {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-  }
-  .availability-list {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding: 0.2rem 0.4rem 0.2rem;
-  }
-  .availability .actions {
-    margin-top: 0.65rem;
-  }
+}
+
+/* The list grows with the page; the buttons stay at the bottom of the screen while it scrolls. */
+.availability .actions {
+  position: sticky;
+  bottom: 0;
+  margin-inline: -0.5rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
 }
 
 @media (max-width: 42rem) and (min-height: 420px) {
@@ -416,12 +380,136 @@ footer {
   }
 }
 
-@media (max-height: 600px) and (min-height: 420px) {
-  .page--availability .step-caption,
-  .page--availability .intro {
+.priority,
+.filters {
+  margin-top: 1.25rem;
+}
+
+.field-hint,
+.summary {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+
+.choice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice:has(:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.choice input {
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+
+.choice small {
+  display: block;
+  font-weight: 400;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.filters label {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 12rem;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--warning-soft);
+  color: var(--warning-ink);
+}
+
+.badge--ok {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+
+.slot--late .slot-info strong {
+  font-weight: 600;
+}
+
+.notice,
+.warning {
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--warning-soft);
+  color: var(--warning-ink);
+}
+
+.notice p {
+  margin-top: 0.35rem;
+}
+
+button.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.code {
+  font-size: 1.05rem;
+}
+
+.code strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.prepare {
+  margin-top: 1.25rem;
+}
+
+.prepare h3 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.prepare ul {
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+@media print {
+  .top,
+  .steps,
+  .note,
+  .actions,
+  footer,
+  .skip {
     display: none;
-  }
-  .page--availability h1 {
-    font-size: clamp(1.35rem, 4vw, 2rem);
   }
 }

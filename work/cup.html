@@ -20,7 +20,7 @@
     <div class="case-head wrap">
       <a class="back" href="../#work">All work</a>
       <h1>CUP</h1>
-      <p class="lede">An Italian-language prototype for booking a specialist visit. I focused on comparing appointments and making it easy to check and change a choice before confirming.</p>
+      <p class="lede">A redesign of the Italian booking flow for specialist visits (CUP). It starts from the one thing every patient has in hand, the prescription, and shows first the appointments the health service owes you in time.</p>
       <dl class="meta">
         <div><dt>What</dt><dd>Personal project, design and code</dd></div>
         <div><dt>Built with</dt><dd>React, TypeScript, Vite, Vitest</dd></div>
@@ -30,20 +30,62 @@
     </div>
     <div class="wrap">
       <figure class="shot">
-        <img src="../assets/img/cup-light.png" width="1440" height="900" alt="The first step shows a service selector, next action and demo information.">
-        <figcaption>The first step asks for the service and explains what the demo does.</figcaption>
+        <img src="../assets/img/cup-deadline.webp" width="1600" height="1000" alt="Appointment list filtered to 15 km, with a notice that no appointment nearby is within the 10 days of priority B, and a button to show all distances.">
+        <figcaption>When nothing nearby respects the prescription's deadline, the page says so and offers the first place that does.</figcaption>
       </figure>
     </div>
     <div class="prose wrap">
-      <h2>Comparing appointments</h2>
-      <p>Available appointments are listed by date. Separating the time from the clinic name makes the options easier to scan on a phone. Returning to the previous step preserves the selection while the service stays the same.</p>
-      <h2>Keyboard and theme choices</h2>
-      <p>I used native controls and moved focus to the heading on each step. The theme can follow the system or be chosen explicitly. The browser stores only that preference.</p>
-      <h2>Verification</h2>
-      <p>Automated tests cover the booking flow, date generation and saved theme. I also ran the full demo in Chrome with keyboard navigation and axe at mobile and desktop widths in both themes.</p>
+      <h2>The problem</h2>
+      <p>Every Italian prescription for a specialist visit carries a priority letter: U, B, D or P. Each one sets a maximum wait, from 72 hours to 120 days. Most booking flows ignore it. They show the first free date at the nearest clinic, which can be months away, and patients accept it without knowing they're entitled to sooner, somewhere else.</p>
+
+      <h2>Decisions</h2>
+      <h3>Ask for the priority, not for personal data</h3>
+      <p>The first step asks for the service and the priority letter, with a line explaining where to find it on the prescription. That's enough to show what you're entitled to. No name, no tax code, no prescription number: the demo never handles personal data.</p>
+      <figure class="shot">
+        <img src="../assets/img/cup-priority.webp" width="1600" height="1000" loading="lazy" alt="First step with the service selector and four priority options, each with its maximum wait.">
+        <figcaption>Each priority shows its deadline in plain words, so nobody has to remember what "D" means.</figcaption>
+      </figure>
+
+      <h3>In time or late, on every row</h3>
+      <p>Each appointment shows whether it's within the priority's deadline and how many days away it is. A one-line summary above the list counts both, and it's announced to screen readers when the filters change.</p>
+
+      <h3>Distance is a trade-off you choose</h3>
+      <p>The nearest clinics are often the busiest. A distance filter and a sort by date or by distance let you decide what matters more. If the filter hides every appointment in time, the page names the first one that is ("Ivrea, 46 km") and offers to show all distances in one click. If no clinic is in time at all, it explains that the health authority still has to guarantee the visit, and what to ask for.</p>
+
+      <h3>What happens after "confirm"</h3>
+      <p>The confirmation gives a short booking code, what to bring, how to prepare for that specific visit, and a reminder to cancel early so the slot goes to someone else. The appointment can be added to the phone's calendar as a file, or printed.</p>
+      <figure class="shot">
+        <img src="../assets/img/cup-confirmed.webp" width="1600" height="1000" loading="lazy" alt="Confirmation with booking code, clinic, date, preparation notes and buttons to add to calendar, print or start again.">
+        <figcaption>The last screen is the one people screenshot, so it holds everything they need on the day.</figcaption>
+      </figure>
+
+      <h3>Long lists on a phone</h3>
+      <p>The list scrolls with the page, and the Back and Continue buttons stay pinned to the bottom of the screen, so the next step is always one tap away.</p>
+
+      <h2>How it's checked</h2>
+      <ul>
+        <li>Tests on the full booking path, on which slots respect each priority, on the distance filter and its fallback, and on the calendar file</li>
+        <li>Native form controls, focus moved to the heading at each step, errors announced</li>
+        <li>No accessibility violations with axe, light and dark, phone and desktop</li>
+        <li>A strict Content Security Policy: the page can't load anything from elsewhere</li>
+      </ul>
+    </div>
+
+    <div class="next wrap">
+      <p>Next project</p>
+      <a href="bottega.html">Bottega</a>
     </div>
   </main>
-  <footer class="site-footer"><div class="wrap"><a href="../#work">All projects</a></div></footer>
+  <footer class="site-footer">
+  <div class="wrap">
+    <p><a href="mailto:caridimatteo0@gmail.com">caridimatteo0@gmail.com</a></p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/matteo-caridi">LinkedIn</a>
+      <a href="https://github.com/Matteo-Caridi">GitHub</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
 
