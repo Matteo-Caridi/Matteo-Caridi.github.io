@@ -357,7 +357,8 @@ footer {
     min-height: 0;
   }
   #root:has(.page--availability) footer {
-    display: none;
+    flex-shrink: 0;
+    padding-block: 0.45rem;
   }
   .page--availability {
     display: grid;
