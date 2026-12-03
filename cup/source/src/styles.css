@@ -352,6 +352,12 @@ footer {
 }
 
 @media (min-height: 420px) {
+  .page {
+    padding-block: clamp(0.65rem, 3dvh, 1.75rem);
+  }
+  .steps {
+    margin-bottom: 0.75rem;
+  }
   #root:has(.page--availability) {
     height: 100dvh;
     min-height: 0;
@@ -363,10 +369,6 @@ footer {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     min-height: 0;
-    padding-block: clamp(0.65rem, 3dvh, 1.75rem);
-  }
-  .page--availability .steps {
-    margin-bottom: 0.75rem;
   }
   .page--availability .layout {
     align-items: stretch;
