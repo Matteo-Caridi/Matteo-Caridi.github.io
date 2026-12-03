@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottega · Matteo Caridi</title>
+<meta name="description" content="Bottega, a back office for a small online shop built with Angular and the Tessera component library.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../">Matteo Caridi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back" href="../#work">All work</a>
+    <h1>Bottega</h1>
+    <p class="lede">A back office for a small shop that sells handmade ceramics online. The owner opens it in the morning to see how the month is going and what needs to be shipped today.</p>
+    <dl class="meta">
+      <div><dt>What</dt><dd>Personal project, design and code</dd></div>
+      <div><dt>Built with</dt><dd>Angular 22, Signals, CDK, Tessera</dd></div>
+      <div><dt>Data</dt><dd>5,300 generated orders, same every visit</dd></div>
+      <div><dt>Links</dt><dd><a href="https://matteo-caridi.github.io/bottega/">Live app</a> · <a href="https://github.com/Matteo-Caridi/bottega">Code</a></dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <figure class="shot">
+      <picture>
+        <source srcset="../assets/img/bottega-overview-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/img/bottega-overview.webp" width="1600" height="1000" alt="Bottega overview page with monthly figures, revenue chart, best sellers and latest orders.">
+      </picture>
+      <figcaption>The overview answers three questions in order: how did last month go, what is selling, what needs doing now.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose wrap">
+    <h2>Why I built it</h2>
+    <p>Most of my day job is admin screens: lists, filters, dialogs, totals. I wanted a place to show that work done properly, and a real test for my component library. If Tessera couldn't carry a full app, it wasn't finished.</p>
+    <p>The shop, "Terra &amp; Fuoco", is made up. The orders are generated in the browser from a fixed seed, so every visit shows the same numbers and the tests can count on them.</p>
+
+    <h2 style="margin-top:3rem">Decisions</h2>
+
+    <h3>Start from the task, not the data</h3>
+    <p>The first thing on the overview isn't a chart, it's a callout: <em>41 orders to ship</em>, linking straight to the filtered list. Each figure is compared with the month before, because a number on its own doesn't tell the owner whether to worry.</p>
+
+    <h3>Thousands of rows, no waiting</h3>
+    <p>The order list uses the CDK virtual scroll, so only the rows on screen exist in the DOM. Filtering by text, status and period stays instant across all 5,300 orders. The filters live in the URL: a view like "orders to ship from Milan" can be bookmarked or sent to someone.</p>
+    <figure class="shot">
+      <img src="../assets/img/bottega-orders.webp" width="1600" height="1000" loading="lazy" alt="Orders page with search, status and period filters above a long list of orders.">
+      <figcaption>One scrollable list instead of pages: the owner scans, the browser only renders what's visible.</figcaption>
+    </figure>
+
+    <h3>A chart that doesn't need a library</h3>
+    <p>Twelve bars didn't justify a charting dependency, so the revenue chart is plain SVG. The current month is highlighted and marked as partial, and the same values are one click away as a table, for screen readers and for anyone who'd rather read numbers.</p>
+
+    <h3>Undo instead of "are you sure?"</h3>
+    <p>Marking an order as shipped happens in a dialog and confirms with a toast that offers Undo. A confirmation prompt would add a step to the most frequent action; Undo costs nothing unless you need it.</p>
+
+    <h3>One source of truth</h3>
+    <p>Monthly totals, best sellers and the repeat-customer rate are <code>computed</code> signals over the order list. Ship an order and the badge in the sidebar, the overview and the list all update together, with no state to keep in sync by hand.</p>
+
+    <div class="pair">
+      <figure class="shot">
+        <img src="../assets/img/bottega-mobile.webp" width="600" height="1298" loading="lazy" alt="Bottega overview on a phone, with the figures stacked in one column.">
+        <figcaption>On a phone the sidebar becomes a row of tabs and the figures stack in one column.</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin-top:0">Checked, not assumed</h3>
+        <ul>
+          <li>Light and dark theme, remembered between visits</li>
+          <li>Every page usable with the keyboard and a screen reader</li>
+          <li>Each page lazy loaded; <code>OnPush</code> everywhere</li>
+          <li>Unit tests on the data generator and on the store that computes the totals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="next wrap">
+    <p>Next project</p>
+    <a href="pieno.html">Pieno</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a href="mailto:caridimatteo0@gmail.com">caridimatteo0@gmail.com</a></p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/matteo-caridi">LinkedIn</a>
+      <a href="https://github.com/Matteo-Caridi">GitHub</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

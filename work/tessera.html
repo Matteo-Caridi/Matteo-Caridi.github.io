@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessera · Matteo Caridi</title>
+<meta name="description" content="Tessera, an accessible Angular component library built on design tokens and Signals.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../">Matteo Caridi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back" href="../#work">All work</a>
+    <h1>Tessera</h1>
+    <p class="lede">A small Angular component library for the patterns I kept rebuilding at work, this time done properly: keyboard support, screen reader labels, light and dark themes, reduced motion.</p>
+    <dl class="meta">
+      <div><dt>What</dt><dd>Personal project, open source (MIT)</dd></div>
+      <div><dt>Built with</dt><dd>Angular, Signals, W3C Design Tokens</dd></div>
+      <div><dt>Components</dt><dd>10, six of them used in Bottega</dd></div>
+      <div><dt>Links</dt><dd><a href="https://matteo-caridi.github.io/tessera/">Storybook</a> · <a href="https://github.com/Matteo-Caridi/tessera">Code</a></dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <div class="pair">
+      <figure class="shot">
+        <img src="../assets/img/tessera-select.webp" width="900" height="523" alt="Select with a typed letter filtering the list of countries.">
+        <figcaption>Select: type to filter, ignoring case and accents. Arrows, Home, End, Enter and Escape all work.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/img/tessera-dialog.webp" width="1000" height="562" alt="Confirmation dialog asking whether to delete a project, with Keep project and Delete project buttons.">
+        <figcaption>Dialog built on the native element: focus trap, inert page and Escape come from the browser.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="prose wrap">
+    <h2>What's in it</h2>
+    <p>Button, text field, checkbox, radio group, select, switch, tabs, table, dialog and toast. Each one is documented in Storybook with its states. Bottega uses six of them in a full app, which is how I found what was missing.</p>
+
+    <h2 style="margin-top:3rem">Decisions</h2>
+
+    <h3>Native elements first</h3>
+    <p>A button is a <code>&lt;button&gt;</code> with an attribute selector, the dialog is <code>&lt;dialog&gt;</code> with <code>showModal()</code>. Less code to write and maintain, and the browser handles focus better than I would.</p>
+
+    <h3>A loading button that keeps focus</h3>
+    <p>A loading button isn't <code>disabled</code>: disabling it would throw keyboard users back to the top of the page. It keeps focus, sets <code>aria-busy</code> and ignores repeated clicks.</p>
+
+    <h3>Toasts that don't interrupt</h3>
+    <p>Confirmations wait their turn in a <code>status</code> region; errors interrupt in an <code>alert</code> region. Toasts never steal focus and pause while you hover or focus them, so an Undo can't disappear while you reach for it.</p>
+
+    <h3>Tables that sort like people do</h3>
+    <p>Sortable columns announce their state with <code>aria-sort</code>, and sorting is natural: INV-2 comes before INV-10. Sort and page changes are announced to screen readers.</p>
+    <figure class="shot narrow">
+      <img src="../assets/img/tessera-table.webp" width="1000" height="736" loading="lazy" alt="Table of November orders sorted by total, highest first.">
+      <figcaption>Table with caption, sortable columns and a custom format for the totals.</figcaption>
+    </figure>
+
+    <h3>Tokens with rules</h3>
+    <p>Two layers. Primitives are the raw palette, named after mosaic materials: stone, lapis, malachite, ochre, cinnabar. Semantic tokens describe intent (canvas, surface, text, accent, danger), and they're the only ones components may use. Dark mode remaps the semantic layer alone.</p>
+    <p>A test fails the build if:</p>
+    <ul>
+      <li>the generated stylesheet is out of date with the token files;</li>
+      <li>light and dark mode don't define the same tokens;</li>
+      <li>a component reads a primitive colour directly;</li>
+      <li>text drops below 4.5:1, or an outline or focus ring below 3:1, in either theme.</li>
+    </ul>
+
+    <h3>Small rules everywhere</h3>
+    <ul>
+      <li>Labels are always visible; placeholders are only examples.</li>
+      <li>Hints and errors are wired to their field with <code>aria-describedby</code>.</li>
+      <li>Controls are at least 44 px high.</li>
+    </ul>
+
+    <h3>Next</h3>
+    <p>Date picker, tooltip and card, then publishing the package on npm.</p>
+  </div>
+
+  <div class="next wrap">
+    <p>Next project</p>
+    <a href="bottega.html">Bottega</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a href="mailto:caridimatteo0@gmail.com">caridimatteo0@gmail.com</a></p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/matteo-caridi">LinkedIn</a>
+      <a href="https://github.com/Matteo-Caridi">GitHub</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

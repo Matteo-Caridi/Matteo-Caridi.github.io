@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo Caridi · UI Engineer</title>
+<meta name="description" content="Matteo Caridi, UI engineer in Turin. Component libraries, design tokens, accessible interfaces in Angular and React.">
+<meta property="og:title" content="Matteo Caridi · UI Engineer">
+<meta property="og:description" content="Component libraries, design tokens and accessible product interfaces.">
+<meta property="og:image" content="https://matteo-caridi.github.io/assets/img/bottega-overview.webp">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="./">Matteo Caridi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="assets/CV_Matteo_Caridi.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap">
+    <h1>I build the parts of an interface that everything else is made from.</h1>
+    <p>UI engineer in Turin. Component libraries, design tokens, accessible patterns, and the product screens that use them. Mostly Angular, some React.</p>
+    <p class="status">Open to UI and frontend roles, remote or relocation</p>
+  </section>
+
+  <section class="work wrap" id="work" aria-labelledby="work-title">
+    <h2 class="section-title" id="work-title">Selected work</h2>
+
+    <article class="project">
+      <figure>
+        <picture>
+          <source srcset="assets/img/bottega-overview-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/img/bottega-overview.webp" width="1600" height="1000" alt="Bottega overview: four monthly figures compared with the previous month, a bar chart of revenue by month, best sellers and latest orders.">
+        </picture>
+      </figure>
+      <div>
+        <h2><a href="work/bottega.html">Bottega</a></h2>
+        <p class="kind">Back office for a small online shop · Angular</p>
+        <p>An admin app for a ceramics shop: how last month went, which orders still need shipping, who the best customers are. Built entirely on my own component library.</p>
+        <ul>
+          <li>5,300 orders filtered instantly with virtual scrolling</li>
+          <li>Filters kept in the URL, so a view can be shared</li>
+          <li>Plain SVG chart with a data table for screen readers</li>
+        </ul>
+        <div class="links"><a href="work/bottega.html">Read the case study</a><a href="https://matteo-caridi.github.io/bottega/">Open the app</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <figure>
+        <img src="assets/img/pieno-light-dark.webp" width="1200" height="1266" loading="lazy" alt="Pieno on a phone, light and dark theme side by side: the cheapest station in a highlighted card, then the list of stations sorted by price.">
+      </figure>
+      <div>
+        <h2><a href="work/pieno.html">Pieno</a></h2>
+        <p class="kind">Mobile web app with real public data · Angular</p>
+        <p>Finds the cheapest fuel near you from the prices Italian stations report to the Ministry every morning. One button to start, the answer on the first screen.</p>
+        <ul>
+          <li>Around 20,000 stations searched on the device; location never leaves it</li>
+          <li>Map loaded only when asked for</li>
+          <li>Installable, works offline with the last prices</li>
+        </ul>
+        <div class="links"><a href="work/pieno.html">Read the case study</a><a href="https://matteo-caridi.github.io/pieno/">Open the app</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <figure>
+        <img src="assets/img/tessera-select.webp" width="900" height="523" loading="lazy" alt="Tessera select: a country field filtered by typing, showing matching options with the first one highlighted.">
+      </figure>
+      <div>
+        <h2><a href="work/tessera.html">Tessera</a></h2>
+        <p class="kind">Accessible component library · Angular</p>
+        <p>Ten components built on design tokens and Signals, done the way I wish the ones at work had been: keyboard first, labelled for screen readers, light and dark themes.</p>
+        <ul>
+          <li>Combobox select, sortable table, tabs, dialog, toast and more</li>
+          <li>WCAG contrast of every token pair checked in CI</li>
+          <li>Documented in Storybook</li>
+        </ul>
+        <div class="links"><a href="work/tessera.html">Read the case study</a><a href="https://matteo-caridi.github.io/tessera/">Browse the components</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="body">
+      <p>I've been building interfaces for five years. Since 2023 I work on Tilby, a point-of-sale product used in shops and restaurants, where I look after the user interface on web and mobile: the internal component library, the move to current Angular, smooth data-heavy screens and the end-to-end tests that protect checkout.</p>
+      <p>Before that I worked as a consultant on banking, energy and public administration projects, with Angular, React and some C# along the way. I came to software from a degree in business, which is probably why I care about what a screen is for before I care about how it's built.</p>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Turin, Italy</dd>
+        <dt>Languages</dt><dd>Italian, English, Spanish</dd>
+        <dt>Tools</dt><dd>Angular, TypeScript, RxJS, React, CSS, Storybook, Figma, Playwright, Vitest</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <p><a href="mailto:caridimatteo0@gmail.com">caridimatteo0@gmail.com</a></p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/matteo-caridi">LinkedIn</a>
+      <a href="https://github.com/Matteo-Caridi">GitHub</a>
+      <a href="assets/CV_Matteo_Caridi.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pieno · Matteo Caridi</title>
+<meta name="description" content="Pieno, a mobile web app that finds the cheapest fuel nearby from official Italian price data.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../">Matteo Caridi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="case-head wrap">
+    <a class="back" href="../#work">All work</a>
+    <h1>Pieno</h1>
+    <p class="lede">Every morning Italian fuel stations report their prices to the Ministry. The data is public but buried in two large CSV files. Pieno turns it into one question: where is it cheapest near me, right now?</p>
+    <dl class="meta">
+      <div><dt>What</dt><dd>Personal project, design and code</dd></div>
+      <div><dt>Built with</dt><dd>Angular, own design system, MapLibre</dd></div>
+      <div><dt>Data</dt><dd>~20,000 stations, updated twice a day</dd></div>
+      <div><dt>Links</dt><dd><a href="https://matteo-caridi.github.io/pieno/">Live app</a> · <a href="https://matteo-caridi.github.io/pieno/storybook/">Storybook</a> · <a href="https://github.com/Matteo-Caridi/pieno">Code</a></dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <figure class="shot">
+      <img src="../assets/img/pieno-light-dark.webp" width="1200" height="1266" alt="Pieno on a phone in light and dark theme: fuel and service filters, the cheapest station in a green card, then the list sorted by price.">
+      <figcaption>The answer is on the first screen: the cheapest station in its own card, then everything else sorted by price, with how much more each one costs.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose wrap">
+    <h2>The flow</h2>
+    <p>People open this app standing next to their car. So the whole flow is three steps, each one a single decision:</p>
+    <ul>
+      <li><strong>Where?</strong> One large button, <em>Usa la mia posizione</em> (use my location), with search by town always visible as the alternative. If permission is denied, the message says what to do and the search is still there.</li>
+      <li><strong>How much?</strong> The cheapest in a card, then the list. The filters and title stay fixed and only the list scrolls, so the comparison never leaves the screen.</li>
+      <li><strong>How do I get there?</strong> Tap a row, then <em>Indicazioni stradali</em> (directions) opens Apple Maps or Google Maps.</li>
+    </ul>
+    <p>Every state has its own screen: loading, error with a retry button, no results with a suggestion to widen the radius, location denied or unavailable, offline.</p>
+
+    <h2 style="margin-top:3rem">Decisions</h2>
+
+    <h3>Prices that look like prices</h3>
+    <p>The price is set the way it is on the station signs, with the third decimal raised. Drivers read it at a glance because they've seen it a thousand times.</p>
+
+    <h3>The map only when asked for</h3>
+    <p>The map is off until you turn it on. Only then are the library, the style and the tiles downloaded, and only then does a third-party service receive a request. On the map, only the ten cheapest stations show a price; the rest are dots. Move the map and the list follows the area on screen.</p>
+    <figure class="shot">
+      <img src="../assets/img/pieno-map.webp" width="1600" height="770" loading="lazy" alt="Pieno with the map turned on, on a phone in dark theme and on desktop in light theme, with price labels on the cheapest stations.">
+      <figcaption>Phone and desktop. Choosing a dot opens the same station in the list, and the other way round.</figcaption>
+    </figure>
+
+    <h3>Clean data before it reaches the screen</h3>
+    <p>About one row in a thousand has a typo from the station owner: petrol at €1.13 when the area is at €1.90. Without a filter it would top the list. The build drops prices outside 70–150% of the national median and ones not confirmed for over 30 days; the app also drops anything below 85% of the local median. A price unchanged for more than a week stays visible, with its date.</p>
+
+    <h3>Small file, private search</h3>
+    <p>The data ships as one compact JSON: integers instead of decimals, 2.5 MB instead of 6.9, about 750 kB compressed. Your location never leaves the phone: a bounding box discards almost all stations before any distance is calculated.</p>
+
+    <h3>A design system behind it</h3>
+    <p>Tokens in two layers: primitives named after the road (asphalt, signage, motorway green, yellow line) and semantic ones (price, best, stale). Dark mode only remaps the semantic layer. Tokens are W3C Design Tokens files, so they can be imported into Figma as variables, and a test fails the build if the CSS drifts from them or a colour pair drops below WCAG contrast.</p>
+    <figure class="shot">
+      <img src="../assets/img/pieno-storybook.webp" width="1200" height="1031" loading="lazy" alt="Pieno's Storybook introduction page with principles, states and accessibility guidelines.">
+      <figcaption>Principles, states and accessibility guidelines live in Storybook next to the components.</figcaption>
+    </figure>
+
+    <h3>How it's checked</h3>
+    <ul>
+      <li>Unit tests on the parser, the typo filter and the search logic</li>
+      <li>End-to-end tests on phone and desktop, with axe in both themes</li>
+      <li>Visual regression on every Storybook story, light and dark</li>
+      <li>All of it runs in GitHub Actions before each deploy</li>
+    </ul>
+  </div>
+
+  <div class="next wrap">
+    <p>Next project</p>
+    <a href="tessera.html">Tessera</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a href="mailto:caridimatteo0@gmail.com">caridimatteo0@gmail.com</a></p>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/matteo-caridi">LinkedIn</a>
+      <a href="https://github.com/Matteo-Caridi">GitHub</a>
+      <a href="../assets/CV_Matteo_Caridi.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
